@@ -3,11 +3,6 @@ from bs4 import BeautifulSoup
 
 
 def scan_website(url):
- import requests
-from bs4 import BeautifulSoup
-
-
-def scan_website(url):
     result = {
         "url": url,
         "ssl": "Unknown",
@@ -18,7 +13,7 @@ def scan_website(url):
     }
 
     try:
-        response = requests.get(url)
+        response = requests.get(url, timeout=30)
 
         # SSL check
         if url.startswith("https"):
@@ -77,7 +72,7 @@ def scan_website(url):
         else:
             result["risk"] = "HIGH 🔴"
 
-    except:
+    except Exception:
         result["error"] = "Failed to scan website"
 
     return result
